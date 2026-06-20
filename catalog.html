@@ -4,231 +4,161 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Каталог услуг — МедПортал</title>
-  
   <style>
     :root {
-      --bg-primary: #121212; --bg-secondary: #1e1e2e; --bg-card: #2a2a3a; --bg-card-hover: #34344a;
-      --text-primary: #e8e8f0; --text-secondary: #a0a0b0; --text-muted: #6a6a7a;
-      --accent: #2563eb; --accent-hover: #1d4ed8; --accent-light: rgba(37, 99, 235, 0.15);
-      --accent-glow: rgba(37, 99, 235, 0.4); --border-color: #3a3a4a;
-      --success: #10b981; --warning: #f59e0b; --danger: #ef4444;
-      --star-active: #f59e0b; --star-inactive: #3a3a4a;
-      --overlay: rgba(0, 0, 0, 0.6); --header-bg: rgba(18, 18, 18, 0.95);
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3); --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
-      --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
-      --radius-sm: 6px; --radius-md: 12px; --radius-lg: 16px;
-      --transition-fast: 0.15s ease; --transition-normal: 0.3s ease;
-      --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; --container-max: 1280px;
-    }
-    .theme--light {
       --bg-primary: #f5f5f7; --bg-secondary: #fff; --bg-card: #fff; --bg-card-hover: #f0f0f5;
       --text-primary: #1a1a2e; --text-secondary: #555566; --text-muted: #888899;
       --accent: #2563eb; --accent-hover: #1d4ed8; --accent-light: rgba(37, 99, 235, 0.1);
-      --accent-glow: rgba(37, 99, 235, 0.25); --border-color: #e0e0e8; --star-inactive: #d0d0d8;
+      --accent-glow: rgba(37, 99, 235, 0.25); --border-color: #e0e0e8;
       --overlay: rgba(0,0,0,0.4); --header-bg: rgba(245,245,247,0.95);
-      --shadow-sm: 0 2px 8px rgba(0,0,0,0.06); --shadow-md: 0 4px 16px rgba(0,0,0,0.08); --shadow-lg: 0 8px 32px rgba(0,0,0,0.1);
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.06); --shadow-lg: 0 8px 32px rgba(0,0,0,0.1);
+      --radius-sm: 6px; --radius-md: 12px; --radius-lg: 16px;
+      --transition-fast: 0.15s ease; --transition-normal: 0.3s ease;
+      --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; --container-max: 1280px;
+      --success: #10b981; --danger: #ef4444;
     }
-    .theme--black {
-      --bg-primary: #000; --bg-secondary: #0a0a0f; --bg-card: #151520; --bg-card-hover: #1e1e2a;
-      --text-primary: #f0f0f5; --text-secondary: #9999aa; --text-muted: #555566;
-      --accent: #3b82f6; --accent-hover: #2563eb; --accent-light: rgba(59, 130, 246, 0.12);
-      --accent-glow: rgba(59, 130, 246, 0.35); --border-color: #2a2a3a; --star-inactive: #3a3a4a;
-      --overlay: rgba(0,0,0,0.7); --header-bg: rgba(0,0,0,0.95);
-      --shadow-sm: 0 2px 8px rgba(0,0,0,0.5); --shadow-md: 0 4px 16px rgba(0,0,0,0.6); --shadow-lg: 0 8px 32px rgba(0,0,0,0.7);
+    .theme--dark {
+      --bg-primary: #121212; --bg-secondary: #1e1e2e; --bg-card: #2a2a3a; --bg-card-hover: #34344a;
+      --text-primary: #e8e8f0; --text-secondary: #a0a0b0; --text-muted: #6a6a7a;
+      --accent: #3b82f6; --accent-hover: #2563eb; --border-color: #3a3a4a;
+      --overlay: rgba(0,0,0,0.7); --header-bg: rgba(18,18,18,0.95);
     }
-    .theme--white {
-      --bg-primary: #fff; --bg-secondary: #f9f9fc; --bg-card: #fff; --bg-card-hover: #f2f2f8;
-      --text-primary: #0d0d1a; --text-secondary: #444455; --text-muted: #888899;
-      --accent: #1d4ed8; --accent-hover: #1e40af; --accent-light: rgba(29, 78, 216, 0.08);
-      --accent-glow: rgba(29, 78, 216, 0.2); --border-color: #e5e5ee; --star-inactive: #d5d5dd;
-      --overlay: rgba(0,0,0,0.35); --header-bg: rgba(255,255,255,0.98);
-      --shadow-sm: 0 2px 8px rgba(0,0,0,0.04); --shadow-md: 0 4px 16px rgba(0,0,0,0.06); --shadow-lg: 0 8px 32px rgba(0,0,0,0.08);
-    }
-
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; font-size: 16px; }
-    body {
-      font-family: var(--font-family); background: var(--bg-primary); color: var(--text-primary);
-      line-height: 1.6; min-height: 100vh; overflow-x: hidden;
-      transition: background var(--transition-normal), color var(--transition-normal);
-    }
-    a { color: var(--accent); text-decoration: none; transition: color var(--transition-fast); }
-    a:hover { color: var(--accent-hover); }
-    ul, ol { list-style: none; }
+    body { font-family: var(--font-family); background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; min-height: 100vh; transition: background var(--transition-normal), color var(--transition-normal); }
+    a { color: var(--accent); text-decoration: none; }
+    ul { list-style: none; }
     button { font-family: inherit; cursor: pointer; border: none; outline: none; }
-    input, select, textarea { font-family: inherit; font-size: inherit; }
+    input, select { font-family: inherit; font-size: inherit; }
     .container { max-width: var(--container-max); margin: 0 auto; padding: 0 20px; }
-
-    .header {
-      position: sticky; top: 0; z-index: 100; background: var(--header-bg); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color); padding: 12px 0; transition: background var(--transition-normal);
-    }
+    .header { position: sticky; top: 0; z-index: 100; background: var(--header-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); padding: 12px 0; }
     .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .header__logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
-    .header__logo-icon {
-      width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent), #60a5fa);
-      border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;
-      font-size: 20px; color: #fff; font-weight: bold;
-    }
-    .header__logo-text { font-size: 22px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.5px; }
+    .header__logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .header__logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent), #60a5fa); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff; font-weight: bold; }
+    .header__logo-text { font-size: 22px; font-weight: 800; color: var(--text-primary); }
     .header__logo-text span { color: var(--accent); }
-    .header__nav { display: flex; align-items: center; gap: 28px; }
     .header__nav-list { display: flex; gap: 24px; }
-    .header__nav-link {
-      color: var(--text-secondary); font-size: 15px; font-weight: 500; padding: 6px 0;
-      position: relative; transition: color var(--transition-fast);
-    }
-    .header__nav-link::after {
-      content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
-      background: var(--accent); transition: width var(--transition-normal);
-    }
+    .header__nav-link { color: var(--text-secondary); font-size: 15px; font-weight: 500; padding: 6px 0; position: relative; transition: color var(--transition-fast); }
+    .header__nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--accent); transition: width var(--transition-normal); }
     .header__nav-link:hover { color: var(--text-primary); }
     .header__nav-link:hover::after { width: 100%; }
     .header__nav-link--active { color: var(--accent); }
     .header__nav-link--active::after { width: 100%; }
     .header__actions { display: flex; align-items: center; gap: 12px; }
-    .header__burger { display: none; flex-direction: column; gap: 5px; background: none; padding: 8px; }
-    .header__burger-line {
-      width: 24px; height: 2px; background: var(--text-primary); border-radius: 2px;
-      transition: transform var(--transition-normal), opacity var(--transition-normal);
-    }
-    .header__burger--active .header__burger-line:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-    .header__burger--active .header__burger-line:nth-child(2) { opacity: 0; }
-    .header__burger--active .header__burger-line:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 24px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600;
-      transition: all var(--transition-fast); white-space: nowrap;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 24px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; transition: all var(--transition-fast); }
     .btn--primary { background: var(--accent); color: #fff; }
-    .btn--primary:hover { background: var(--accent-hover); box-shadow: 0 4px 20px var(--accent-glow); transform: translateY(-1px); }
+    .btn--primary:hover { background: var(--accent-hover); }
     .btn--secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
-    .btn--secondary:hover { background: var(--accent-light); }
-    .btn--ghost { background: transparent; color: var(--text-secondary); padding: 8px 16px; }
-    .btn--ghost:hover { color: var(--text-primary); background: var(--bg-card); }
-    .btn--full { width: 100%; }
-    .btn--sm { padding: 6px 16px; font-size: 13px; }
-    .btn--lg { padding: 14px 32px; font-size: 17px; }
     .btn--logout { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
-    .btn--logout:hover { background: rgba(239, 68, 68, 0.1); }
-
-    .mobile-nav {
-      position: fixed; top: 0; left: 0; width: 280px; height: 100vh; background: var(--bg-secondary);
-      border-right: 1px solid var(--border-color); z-index: 99; padding: 80px 24px 24px;
-      transform: translateX(-100%); transition: transform var(--transition-normal);
-    }
-    .mobile-nav--active { transform: translateX(0); animation: slideInLeft 0.3s ease; }
+    .btn--sm { padding: 6px 16px; font-size: 13px; }
+    .btn--full { width: 100%; }
+    .header__burger { display: none; flex-direction: column; gap: 5px; background: none; padding: 8px; }
+    .header__burger-line { width: 24px; height: 2px; background: var(--text-primary); border-radius: 2px; }
+    .mobile-nav { position: fixed; top: 0; left: 0; width: 280px; height: 100vh; background: var(--bg-secondary); border-right: 1px solid var(--border-color); z-index: 99; padding: 80px 24px 24px; transform: translateX(-100%); transition: transform var(--transition-normal); overflow-y: auto; }
+    .mobile-nav--active { transform: translateX(0); }
     .mobile-nav__list { display: flex; flex-direction: column; gap: 4px; }
-    .mobile-nav__link {
-      display: block; padding: 12px 16px; color: var(--text-secondary); font-size: 16px;
-      font-weight: 500; border-radius: var(--radius-sm); transition: all var(--transition-fast);
-    }
-    .mobile-nav__link:hover, .mobile-nav__link--active { background: var(--accent-light); color: var(--accent); }
+    .mobile-nav__link { display: block; padding: 12px 16px; color: var(--text-secondary); font-size: 16px; font-weight: 500; border-radius: var(--radius-sm); }
+    .mobile-nav__link:hover { background: var(--accent-light); color: var(--accent); }
     .mobile-nav__overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 98; display: none; }
     .mobile-nav__overlay--active { display: block; }
-    .auth-hide { display: none !important; }
-    @keyframes slideInLeft { from { transform: translateX(-100%); } to { transform: translateX(0); } }
 
+    .header__actions .btn {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.header__actions .btn--primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.header__actions .btn--secondary:hover {
+  background-color: var(--accent-light);
+}
+
+.header__actions .btn--primary,
+.header__actions .btn--primary:hover {
+  color: #ffffff;
+}
+
+.header__actions .btn--secondary,
+.header__actions .btn--secondary:hover {
+  color: var(--accent);
+}
+    
+    .mobile-nav__btn {
+      display: block;
+      margin-top: 8px;
+      text-align: center;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 600;
+      transition: all var(--transition-fast);
+    }
+    .mobile-nav__btn.btn--primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .mobile-nav__btn.btn--primary:hover {
+      background: var(--accent-hover);
+    }
+    .mobile-nav__btn.btn--secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .mobile-nav__btn.btn--secondary:hover {
+      background: var(--accent-light);
+    }
+    
     .catalog { padding: 40px 0; }
     .section__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
     .section__title { font-size: 28px; font-weight: 800; color: var(--text-primary); }
-    
     .catalog__layout { display: grid; grid-template-columns: 280px 1fr; gap: 32px; }
-    .catalog__filters {
-      background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
-      padding: 24px; height: fit-content; position: sticky; top: 80px;
-    }
+    .catalog__filters { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; height: fit-content; position: sticky; top: 80px; }
     .catalog__filter-title { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--text-primary); }
     .catalog__filter-group { margin-bottom: 24px; }
     .catalog__filter-label { font-size: 14px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; display: block; }
-    
-    .catalog__filter-select, .catalog__filter-input {
-      width: 100%; padding: 10px 12px; background: var(--bg-card); border: 2px solid var(--border-color);
-      border-radius: var(--radius-sm); color: var(--text-primary); font-size: 14px; transition: border-color var(--transition-fast);
-    }
+    .catalog__filter-select, .catalog__filter-input { width: 100%; padding: 10px 12px; background: var(--bg-card); border: 2px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 14px; }
     .catalog__filter-select:focus, .catalog__filter-input:focus { outline: none; border-color: var(--accent); }
-    
     .catalog__filter-checkbox { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 14px; color: var(--text-secondary); cursor: pointer; }
     .catalog__filter-checkbox input { accent-color: var(--accent); width: 16px; height: 16px; }
-    
     .catalog__content { min-width: 0; }
     .catalog__toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
     .catalog__count { font-size: 14px; color: var(--text-muted); }
-    
-    .catalog__filter-toggle {
-      display: none; align-items: center; gap: 8px; padding: 10px 20px; background: var(--bg-card);
-      border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 14px; font-weight: 600;
-    }
+    .catalog__filter-toggle { display: none; align-items: center; gap: 8px; padding: 10px 20px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 14px; font-weight: 600; }
     .catalog__sort { display: flex; align-items: center; gap: 8px; }
     .catalog__sort-label { font-size: 14px; color: var(--text-secondary); }
-    .catalog__sort-select {
-      padding: 8px 12px; background: var(--bg-card); border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm); color: var(--text-primary); font-size: 14px;
-    }
-    .catalog__filters-overlay--active { z-index: 99 !important; }
-
+    .catalog__sort-select { padding: 8px 12px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 14px; }
     .games-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .game-card {
-      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md);
-      overflow: hidden; transition: all var(--transition-normal); cursor: pointer; text-decoration: none; color: inherit; display: flex; flex-direction: column;
-    }
-
+    .game-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; transition: all var(--transition-normal); text-decoration: none; color: inherit; display: flex; flex-direction: column; }
     .game-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
     .game-card__image-wrap { position: relative; height: 210px; overflow: hidden; }
-    .game-card__image { width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-normal); }
-    .game-card:hover .game-card__image { transform: scale(1.08); }
-    
-    .game-card__badge {
-      position: absolute; top: 10px; left: 10px; padding: 3px 10px; background: var(--accent);
-      color: #fff; font-size: 11px; font-weight: 700; border-radius: 4px; text-transform: uppercase; z-index: 2;
-    }
-
+    .game-card__image { width: 100%; height: 100%; object-fit: cover; }
+    .game-card__badge { position: absolute; top: 10px; left: 10px; padding: 3px 10px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; border-radius: 4px; text-transform: uppercase; }
     .game-card__body { padding: 10px 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
-    .game-card__title {
-      font-size: 14px; font-weight: 700; color: var(--text-primary); display: -webkit-box;
-      -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-
+    .game-card__title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
     .game-card__genre { font-size: 11px; color: var(--text-muted); }
     .game-card__developer { font-size: 11px; color: var(--text-secondary); }
-    .game-card__rating { display: flex; gap: 2px; }
-    .game-card__star { color: var(--star-inactive); font-size: 13px; }
-    .game-card__star--active { color: var(--star-active); }
-    .game-card__footer { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 8px; }
+    .game-card__rating { display: flex; gap: 2px; color: #f59e0b; font-size: 13px; }
+    .game-card__footer { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .game-card__price { font-size: 15px; font-weight: 800; color: var(--success); white-space: nowrap; }
-    .game-card__btn { padding: 5px 12px; font-size: 11px; white-space: nowrap; flex-shrink: 0; }
-
+    .game-card__btn { padding: 5px 12px; font-size: 11px; white-space: nowrap; }
     .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal--visible { opacity: 1; transform: translateY(0); }
-    .card--hover-effect { transition: transform var(--transition-normal), box-shadow var(--transition-normal); }
-    .card--hover-effect:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-
-    .footer {
-      background: var(--bg-secondary); border-top: 1px solid var(--border-color);
-      padding: 48px 0 24px; margin-top: auto; transition: background var(--transition-normal);
-    }
+    .footer { background: var(--bg-secondary); border-top: 1px solid var(--border-color); padding: 48px 0 24px; margin-top: auto; }
     .footer__inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
     .footer__col-title { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--text-primary); }
     .footer__col-list { display: flex; flex-direction: column; gap: 10px; }
-    .footer__col-link { color: var(--text-secondary); font-size: 14px; transition: color var(--transition-fast); }
-    .footer__col-link:hover { color: var(--accent); }
-    .footer__contact-item { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 10px; }
-    .footer__contact-link { color: var(--text-secondary); text-decoration: none; transition: color var(--transition-fast); }
-    .footer__contact-link:hover { color: var(--accent); }
-    .footer__bottom {
-      margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border-color);
-      text-align: center; color: var(--text-muted); font-size: 13px;
-    }
-
+    .footer__col-link { color: var(--text-secondary); font-size: 14px; }
+    .footer__contact-item { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 10px; color: var(--text-secondary); }
+    .footer__contact-link { color: var(--text-secondary); text-decoration: none; }
+    .footer__bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-muted); font-size: 13px; }
     @media (max-width: 768px) {
       .header__nav { display: none; }
+      .header__actions .btn { display: none; }
       .header__burger { display: flex; }
       .catalog__layout { grid-template-columns: 1fr; }
-      .catalog__filters {
-        position: fixed; top: 0; right: 0; width: 300px; height: 100vh; border-radius: 0; z-index: 100;
-        transform: translateX(100%); transition: transform var(--transition-normal); overflow-y: auto;
-      }
+      .catalog__filters { position: fixed; top: 0; right: 0; width: 300px; height: 100vh; border-radius: 0; z-index: 100; transform: translateX(100%); transition: transform var(--transition-normal); overflow-y: auto; }
       .catalog__filters--active { transform: translateX(0); }
       .catalog__filter-toggle { display: flex; }
       .games-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -242,25 +172,15 @@
       .section__title { font-size: 22px; }
       .games-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .game-card__image-wrap { height: 150px; }
-      .game-card__body { padding: 8px 10px; }
-      .game-card__title { font-size: 13px; }
-      .game-card__price { font-size: 14px; }
-      .game-card__btn { padding: 4px 8px; font-size: 11px; }
       .footer__inner { grid-template-columns: 1fr; gap: 24px; }
-      .btn--lg { padding: 12px 24px; font-size: 15px; }
     }
   </style>
 </head>
-
 <body class="theme--light">
   <script>
     (function(){
       const t = localStorage.getItem('bg-theme');
       if(t) document.body.className = t;
-      const l = !!localStorage.getItem('bg-current-user-email');
-      document.querySelectorAll('[data-auth="login"]').forEach(e => e.style.display = l ? 'none' : '');
-      document.querySelectorAll('[data-auth="user"]').forEach(e => e.style.display = l ? '' : 'none');
-      document.querySelectorAll('[data-auth="logout"]').forEach(e => e.style.display = l ? '' : 'none');
     })();
   </script>
 
@@ -268,8 +188,9 @@
   <nav class="mobile-nav">
     <ul class="mobile-nav__list">
       <li><a href="catalog.html" class="mobile-nav__link mobile-nav__link--active">Каталог услуг</a></li>
-      <li><a href="profile.html" class="mobile-nav__link" data-auth="user">Личный кабинет</a></li>
-      <li><a href="login.html" class="mobile-nav__link" data-auth="login">Войти / Регистрация</a></li>
+      <li><a href="profile.html" class="mobile-nav__link">Личный кабинет</a></li>
+      <li><a href="login.html" class="mobile-nav__link mobile-nav__btn btn--primary" data-auth="guest-only">Авторизация</a></li>
+      <li><a href="register.html" class="mobile-nav__link mobile-nav__btn btn--secondary" data-auth="guest-only">Регистрация</a></li>
     </ul>
   </nav>
 
@@ -282,11 +203,12 @@
       <nav class="header__nav">
         <ul class="header__nav-list">
           <li><a href="catalog.html" class="header__nav-link header__nav-link--active">Каталог услуг</a></li>
-          <li><a href="profile.html" class="header__nav-link" data-auth="user">Личный кабинет</a></li>
+          <li><a href="profile.html" class="header__nav-link">Личный кабинет</a></li>
         </ul>
       </nav>
       <div class="header__actions">
-        <a href="login.html" class="btn btn--primary btn--sm" data-auth="login">Войти</a>
+        <a href="login.html" class="btn btn--primary btn--sm" data-auth="guest-only">Авторизация</a>
+        <a href="register.html" class="btn btn--secondary btn--sm" data-auth="guest-only">Регистрация</a>
         <button class="header__burger" aria-label="Меню">
           <span class="header__burger-line"></span>
           <span class="header__burger-line"></span>
@@ -298,16 +220,13 @@
 
   <main class="catalog">
     <div class="container">
-      
       <div class="section__header reveal">
         <h1 class="section__title">Каталог услуг и специалистов</h1>
       </div>
 
       <div class="catalog__layout">
-        
         <aside class="catalog__filters">
           <h3 class="catalog__filter-title">Фильтры</h3>
-          
           <div class="catalog__filter-group">
             <label class="catalog__filter-label">Специальность</label>
             <label class="catalog__filter-checkbox"><input type="checkbox" class="catalog__filter-checkbox" value="Терапевт"> Терапевт</label>
@@ -319,7 +238,6 @@
             <label class="catalog__filter-checkbox"><input type="checkbox" class="catalog__filter-checkbox" value="МРТ"> МРТ</label>
             <label class="catalog__filter-checkbox"><input type="checkbox" class="catalog__filter-checkbox" value="Анализы"> Анализы</label>
           </div>
-
           <div class="catalog__filter-group">
             <label class="catalog__filter-label">Категория врача</label>
             <select class="catalog__filter-select">
@@ -330,7 +248,6 @@
               <option value="Профессор">Профессор</option>
             </select>
           </div>
-
           <div class="catalog__filter-group">
             <label class="catalog__filter-label">Стоимость приёма (₽)</label>
             <div style="display:flex;gap:8px">
@@ -338,12 +255,10 @@
               <input type="number" id="filter-price-max" class="catalog__filter-input" placeholder="До" min="0">
             </div>
           </div>
-
           <button class="btn btn--primary btn--full">Применить</button>
         </aside>
 
         <div class="catalog__content">
-          
           <div class="catalog__toolbar">
             <span class="catalog__count">Найдено: 8 услуг</span>
             <button class="catalog__filter-toggle">⚙️ Фильтры</button>
@@ -359,8 +274,7 @@
           </div>
 
           <div class="games-grid">
-            
-            <a href="#" class="game-card reveal card--hover-effect" data-title="Консультация терапевта" data-genre="Терапевт" data-country="Высшая" data-price="1500">
+            <a href="#" class="game-card reveal" data-title="Консультация терапевта" data-genre="Терапевт" data-country="Высшая" data-price="1500">
               <div class="game-card__image-wrap">
                 <img src="img/Консультация терапевта.jpg" alt="Терапевт" class="game-card__image">
                 <span class="game-card__badge">Хит</span>
@@ -369,21 +283,14 @@
                 <h3 class="game-card__title">Консультация терапевта</h3>
                 <p class="game-card__genre">Первичный приём</p>
                 <p class="game-card__developer">Высшая категория</p>
-                <div class="game-card__rating">
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star">★</span>
-                </div>
+                <div class="game-card__rating">★★★★★</div>
                 <div class="game-card__footer">
                   <span class="game-card__price">1 500 ₽</span>
                   <span class="btn btn--primary btn--sm game-card__btn">Записаться</span>
                 </div>
               </div>
             </a>
-
-            <a href="#" class="game-card reveal card--hover-effect" data-title="Прием кардиолога" data-genre="Кардиолог" data-country="Доктор наук" data-price="2500">
+            <a href="#" class="game-card reveal" data-title="Прием кардиолога" data-genre="Кардиолог" data-country="Доктор наук" data-price="2500">
               <div class="game-card__image-wrap">
                 <img src="img/Прием кардиолога.jpg" alt="Кардиолог" class="game-card__image">
                 <span class="game-card__badge">Топ</span>
@@ -392,21 +299,14 @@
                 <h3 class="game-card__title">Прием кардиолога</h3>
                 <p class="game-card__genre">Диагностика сердца</p>
                 <p class="game-card__developer">Доктор наук</p>
-                <div class="game-card__rating">
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                </div>
+                <div class="game-card__rating">★★★★★</div>
                 <div class="game-card__footer">
                   <span class="game-card__price">2 500 ₽</span>
                   <span class="btn btn--primary btn--sm game-card__btn">Записаться</span>
                 </div>
               </div>
             </a>
-
-            <a href="#" class="game-card reveal card--hover-effect" data-title="Стоматология" data-genre="Стоматолог" data-country="Первая" data-price="3000">
+            <a href="#" class="game-card reveal" data-title="Стоматология" data-genre="Стоматолог" data-country="Первая" data-price="3000">
               <div class="game-card__image-wrap">
                 <img src="img/Стоматология.jpg" alt="Стоматолог" class="game-card__image">
               </div>
@@ -414,21 +314,14 @@
                 <h3 class="game-card__title">Стоматология</h3>
                 <p class="game-card__genre">Лечение и протезирование</p>
                 <p class="game-card__developer">Первая категория</p>
-                <div class="game-card__rating">
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                </div>
+                <div class="game-card__rating">★★★★★</div>
                 <div class="game-card__footer">
                   <span class="game-card__price">3 000 ₽</span>
                   <span class="btn btn--primary btn--sm game-card__btn">Записаться</span>
                 </div>
               </div>
             </a>
-
-            <a href="#" class="game-card reveal card--hover-effect" data-title="МРТ диагностика" data-genre="МРТ" data-country="Высшая" data-price="4500">
+            <a href="#" class="game-card reveal" data-title="МРТ диагностика" data-genre="МРТ" data-country="Высшая" data-price="4500">
               <div class="game-card__image-wrap">
                 <img src="img/МРТ диагностика.webp" alt="МРТ" class="game-card__image">
                 <span class="game-card__badge">Новинка</span>
@@ -437,21 +330,14 @@
                 <h3 class="game-card__title">МРТ диагностика</h3>
                 <p class="game-card__genre">Точное обследование</p>
                 <p class="game-card__developer">Современный аппарат</p>
-                <div class="game-card__rating">
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star">★</span>
-                  <span class="game-card__star">★</span>
-                </div>
+                <div class="game-card__rating">★★★☆☆</div>
                 <div class="game-card__footer">
                   <span class="game-card__price">4 500 ₽</span>
                   <span class="btn btn--primary btn--sm game-card__btn">Записаться</span>
                 </div>
               </div>
             </a>
-
-            <a href="#" class="game-card reveal card--hover-effect" data-title="УЗИ органов" data-genre="УЗИ" data-country="Высшая" data-price="1800">
+            <a href="#" class="game-card reveal" data-title="УЗИ органов" data-genre="УЗИ" data-country="Высшая" data-price="1800">
               <div class="game-card__image-wrap">
                 <img src="img/Узи органов.jpg" alt="УЗИ" class="game-card__image">
               </div>
@@ -459,21 +345,14 @@
                 <h3 class="game-card__title">УЗИ органов</h3>
                 <p class="game-card__genre">Ультразвуковая диагностика</p>
                 <p class="game-card__developer">Экспертный класс</p>
-                <div class="game-card__rating">
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                </div>
+                <div class="game-card__rating">★★★★★</div>
                 <div class="game-card__footer">
                   <span class="game-card__price">1 800 ₽</span>
                   <span class="btn btn--primary btn--sm game-card__btn">Записаться</span>
                 </div>
               </div>
             </a>
-
-            <a href="#" class="game-card reveal card--hover-effect" data-title="Лабораторные анализы" data-genre="Анализы" data-country="Высшая" data-price="600">
+            <a href="#" class="game-card reveal" data-title="Лабораторные анализы" data-genre="Анализы" data-country="Высшая" data-price="600">
               <div class="game-card__image-wrap">
                 <img src="img/Лабораторные анализы.jpg" alt="Анализы" class="game-card__image">
               </div>
@@ -481,21 +360,14 @@
                 <h3 class="game-card__title">Лабораторные анализы</h3>
                 <p class="game-card__genre">Кровь, моча, гормоны</p>
                 <p class="game-card__developer">Своя лаборатория</p>
-                <div class="game-card__rating">
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star">★</span>
-                </div>
+                <div class="game-card__rating">★★★★☆</div>
                 <div class="game-card__footer">
                   <span class="game-card__price">от 600 ₽</span>
                   <span class="btn btn--primary btn--sm game-card__btn">Записаться</span>
                 </div>
               </div>
             </a>
-
-            <a href="#" class="game-card reveal card--hover-effect" data-title="Хирургия" data-genre="Хирург" data-country="Профессор" data-price="5000">
+            <a href="#" class="game-card reveal" data-title="Хирургия" data-genre="Хирург" data-country="Профессор" data-price="5000">
               <div class="game-card__image-wrap">
                 <img src="img/Хирургия.jpg" alt="Хирург" class="game-card__image">
               </div>
@@ -503,21 +375,14 @@
                 <h3 class="game-card__title">Хирургия</h3>
                 <p class="game-card__genre">Малоинвазивные операции</p>
                 <p class="game-card__developer">Дневной стационар</p>
-                <div class="game-card__rating">
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                </div>
+                <div class="game-card__rating">★★★★★</div>
                 <div class="game-card__footer">
                   <span class="game-card__price">от 5 000 ₽</span>
                   <span class="btn btn--primary btn--sm game-card__btn">Записаться</span>
                 </div>
               </div>
             </a>
-
-            <a href="#" class="game-card reveal card--hover-effect" data-title="Неврология" data-genre="Невролог" data-country="Профессор" data-price="2200">
+            <a href="#" class="game-card reveal" data-title="Неврология" data-genre="Невролог" data-country="Профессор" data-price="2200">
               <div class="game-card__image-wrap">
                 <img src="img/Неврология.jpg" alt="Невролог" class="game-card__image">
               </div>
@@ -525,20 +390,13 @@
                 <h3 class="game-card__title">Неврология</h3>
                 <p class="game-card__genre">Лечение позвоночника</p>
                 <p class="game-card__developer">Профессор</p>
-                <div class="game-card__rating">
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                  <span class="game-card__star game-card__star--active">★</span>
-                </div>
+                <div class="game-card__rating">★★★★★</div>
                 <div class="game-card__footer">
                   <span class="game-card__price">2 200 ₽</span>
                   <span class="btn btn--primary btn--sm game-card__btn">Записаться</span>
                 </div>
               </div>
             </a>
-
           </div>
         </div>
       </div>
@@ -578,8 +436,9 @@
           <h4 class="footer__col-title">Навигация</h4>
           <ul class="footer__col-list">
             <li><a href="catalog.html" class="footer__col-link">Каталог услуг</a></li>
-            <li><a href="profile.html" class="footer__col-link" data-auth="user">Личный кабинет</a></li>
-            <li><a href="login.html" class="footer__col-link" data-auth="login">Войти</a></li>
+            <li><a href="profile.html" class="footer__col-link">Личный кабинет</a></li>
+            <li><a href="login.html" class="footer__col-link" data-auth="guest-only">Авторизация</a></li>
+            <li><a href="register.html" class="footer__col-link" data-auth="guest-only">Регистрация</a></li>
             <li><a href="admin.html" class="footer__col-link">Админ-панель</a></li>
           </ul>
         </div>
@@ -589,7 +448,6 @@
       </div>
     </div>
   </footer>
-
   <script src="js/script.js"></script>
 </body>
 </html>

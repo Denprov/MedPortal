@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Вход — МедПортал</title>
+  <title>Авторизация — МедПортал</title>
   <style>
     :root {
       --bg-primary: #f5f5f7; --bg-secondary: #fff; --bg-card: #fff; --bg-card-hover: #f0f0f5;
@@ -15,23 +15,21 @@
       --radius-sm: 6px; --radius-md: 12px; --radius-lg: 16px;
       --transition-fast: 0.15s ease; --transition-normal: 0.3s ease;
       --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; --container-max: 1280px;
+      --danger: #ef4444;
     }
     .theme--dark {
       --bg-primary: #121212; --bg-secondary: #1e1e2e; --bg-card: #2a2a3a; --bg-card-hover: #34344a;
       --text-primary: #e8e8f0; --text-secondary: #a0a0b0; --text-muted: #6a6a7a;
       --accent: #3b82f6; --accent-hover: #2563eb; --border-color: #3a3a4a;
       --overlay: rgba(0,0,0,0.7); --header-bg: rgba(18,18,18,0.95);
-      --shadow-sm: 0 2px 8px rgba(0,0,0,0.5); --shadow-lg: 0 8px 32px rgba(0,0,0,0.7);
     }
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: var(--font-family); background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; transition: background var(--transition-normal), color var(--transition-normal); }
-    a { color: var(--accent); text-decoration: none; transition: color var(--transition-fast); }
-    a:hover { color: var(--accent-hover); }
+    a { color: var(--accent); text-decoration: none; }
     ul { list-style: none; }
     button { font-family: inherit; cursor: pointer; border: none; outline: none; }
     input { font-family: inherit; font-size: inherit; }
     .container { max-width: var(--container-max); margin: 0 auto; padding: 0 20px; width: 100%; }
-    
     .header { position: sticky; top: 0; z-index: 100; background: var(--header-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); padding: 12px 0; }
     .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .header__logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
@@ -39,29 +37,29 @@
     .header__logo-text { font-size: 22px; font-weight: 800; color: var(--text-primary); }
     .header__logo-text span { color: var(--accent); }
     .header__nav-list { display: flex; gap: 24px; }
-    .header__nav-link { color: var(--text-secondary); font-size: 15px; font-weight: 500; }
+    .header__nav-link { color: var(--text-secondary); font-size: 15px; font-weight: 500; padding: 6px 0; position: relative; transition: color var(--transition-fast); }
+    .header__nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--accent); transition: width var(--transition-normal); }
+    .header__nav-link:hover { color: var(--text-primary); }
+    .header__nav-link:hover::after { width: 100%; }
     .header__nav-link--active { color: var(--accent); }
-
+    .header__nav-link--active::after { width: 100%; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 24px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; transition: all var(--transition-fast); }
     .btn--primary { background: var(--accent); color: #fff; }
-    .btn--primary:hover { background: var(--accent-hover); box-shadow: 0 4px 20px var(--accent-glow); transform: translateY(-1px); }
+    .btn--primary:hover { background: var(--accent-hover); }
     .btn--full { width: 100%; }
     .btn--lg { padding: 14px 32px; font-size: 17px; }
-
     .auth-page { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 0; }
     .auth-card { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 40px; width: 100%; max-width: 450px; box-shadow: var(--shadow-lg); }
     .auth-card__title { font-size: 24px; font-weight: 800; text-align: center; margin-bottom: 8px; color: var(--text-primary); }
     .auth-card__subtitle { text-align: center; color: var(--text-muted); margin-bottom: 32px; font-size: 14px; }
-    
     .form-group { margin-bottom: 20px; }
     .form-group__label { display: block; font-size: 14px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
-    .form-group__input { width: 100%; padding: 12px 16px; background: var(--bg-card); border: 2px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 15px; transition: border-color var(--transition-fast); }
-    .form-group__input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
-    
+    .form-group__input { width: 100%; padding: 12px 16px; background: var(--bg-card); border: 2px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 15px; }
+    .form-group__input:focus { outline: none; border-color: var(--accent); }
     .auth-card__link { display: block; text-align: right; margin-bottom: 20px; font-size: 14px; color: var(--accent); }
     .auth-card__footer { text-align: center; margin-top: 24px; font-size: 14px; color: var(--text-muted); }
     .auth-card__footer a { font-weight: 500; }
-
+    .error-msg { color: var(--danger); text-align: center; margin-top: 12px; font-size: 14px; display: none; }
     .footer { background: var(--bg-secondary); border-top: 1px solid var(--border-color); padding: 48px 0 24px; margin-top: auto; }
     .footer__inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
     .footer__col-title { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--text-primary); }
@@ -70,7 +68,6 @@
     .footer__contact-item { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 10px; color: var(--text-secondary); }
     .footer__contact-link { color: var(--text-secondary); text-decoration: none; }
     .footer__bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-muted); font-size: 13px; }
-
     @media (max-width: 768px) {
       .auth-card { padding: 28px 20px; }
       .footer__inner { grid-template-columns: repeat(2, 1fr); gap: 24px; }
@@ -84,12 +81,20 @@
   </style>
 </head>
 <body class="theme--light">
+  <script>
+    (function(){
+      const t = localStorage.getItem('bg-theme');
+      if(t) document.body.className = t;
+    })();
+  </script>
+
   <header class="header">
     <div class="container header__inner">
       <a href="index.html" class="header__logo">
         <div class="header__logo-icon">➕</div>
         <span class="header__logo-text">Мед<span>Портал</span></span>
       </a>
+      <div class="header__actions"></div>
     </div>
   </header>
 
@@ -103,15 +108,13 @@
           <label class="form-group__label">Email или номер полиса</label>
           <input type="email" name="email" class="form-group__input" placeholder="example@mail.ru" required>
         </div>
-        
         <div class="form-group">
           <label class="form-group__label">Пароль</label>
           <input type="password" name="password" class="form-group__input" placeholder="Введите пароль" required>
         </div>
-        
         <a href="#" class="auth-card__link">Забыли пароль?</a>
-        
         <button type="submit" class="btn btn--primary btn--full btn--lg">Войти</button>
+        <p class="error-msg" id="login-error"></p>
       </form>
       
       <p class="auth-card__footer">
@@ -119,6 +122,7 @@
       </p>
     </div>
   </main>
+
   <script src="js/script.js"></script>
 </body>
 </html>

@@ -55,9 +55,25 @@ const Session = {
   },
   updateUI() {
     const loggedIn = this.isLoggedIn();
-    document.querySelectorAll('[data-auth="guest-only"]').forEach(el => el.style.display = loggedIn ? 'none' : '');
-    document.querySelectorAll('[data-auth="user"]').forEach(el => el.style.display = loggedIn ? '' : 'none');
-    document.querySelectorAll('[data-auth="logout"], #profile-logout-btn, #profile-logout-btn-mobile').forEach(el => el.style.display = loggedIn ? '' : 'none');
+    
+    document.querySelectorAll('[data-auth="guest-only"]').forEach(el => {
+      el.style.display = loggedIn ? 'none' : '';
+    });
+    
+    document.querySelectorAll('[data-auth="user"]').forEach(el => {
+      el.style.display = loggedIn ? '' : 'none';
+    });
+    
+    document.querySelectorAll('[data-auth="guest-content"]').forEach(el => {
+      el.style.display = loggedIn ? 'none' : '';
+    });
+    document.querySelectorAll('[data-auth="user-content"]').forEach(el => {
+      el.style.display = loggedIn ? '' : 'none';
+    });
+    
+    document.querySelectorAll('[data-auth="logout"], #profile-logout-btn').forEach(el => {
+      el.style.display = loggedIn ? '' : 'none';
+    });
   },
   bindEvents() {
     const loginForm = document.getElementById('login-form');
@@ -98,11 +114,10 @@ const Session = {
     }
 
     const handleLogout = (e) => { e.preventDefault(); this.logout(); };
-    document.querySelectorAll('[data-auth="logout"], #profile-logout-btn, #profile-logout-btn-mobile').forEach(btn => {
+    document.querySelectorAll('[data-auth="logout"], #profile-logout-btn').forEach(btn => {
       btn.addEventListener('click', handleLogout);
     });
   },
-  
   initRegisterValidation(form) {
     const pwd = form.querySelector('#reg-password');
     const repeatPwd = form.querySelector('#reg-repeat-pwd');
@@ -152,21 +167,20 @@ const Session = {
         }
       }
 
-      submitBtn.disabled = !(pwdValid && repeatValid && agreeChecked);
-      submitBtn.style.opacity = submitBtn.disabled ? '0.5' : '1';
-      submitBtn.style.cursor = submitBtn.disabled ? 'not-allowed' : 'pointer';
+      submitBtn.disabled = false;
+      submitBtn.style.opacity = '1';
+      submitBtn.style.cursor = 'pointer';
     };
 
     pwd.addEventListener('input', validate);
     if (repeatPwd) repeatPwd.addEventListener('input', validate);
     if (agree) agree.addEventListener('change', validate);
-    
     validate();
   }
 };
 
 const ThemeManager = {
-  themes: ['theme--dark', 'theme--light', 'theme--black', 'theme--white'],
+  themes: ['theme--dark', 'theme--light'],
   init() {
     const saved = localStorage.getItem('bg-theme');
     if (saved) this.apply(saved);
@@ -188,9 +202,9 @@ const ThemeManager = {
 
 const ProfileLoader = {
   init() {
-    const nameElement = document.getElementById('profile-fullname') || document.querySelector('.profile__info h2');
-    const infoElement = document.querySelector('.profile__info p');
-    const avatarElement = document.getElementById('profile-avatar') || document.querySelector('.profile__avatar');
+    const nameElement = document.getElementById('profile-fullname');
+    const infoElement = document.getElementById('profile-status');
+    const avatarElement = document.getElementById('profile-avatar');
     const emailElement = document.getElementById('profile-email');
     const phoneElement = document.getElementById('profile-phone');
     const birthElement = document.getElementById('profile-birth');
@@ -228,7 +242,6 @@ class Slider {
     this.current = 0;
     this.total = this.slides.length;
     this.auto = null;
-    this.startX = 0;
     this.init();
   }
   init() {
@@ -263,7 +276,6 @@ const BurgerMenu = {
     };
     b.addEventListener('click', t);
     o.addEventListener('click', t);
-    n.querySelectorAll('.mobile-nav__link').forEach(l => l.addEventListener('click', () => n.classList.contains('mobile-nav--active') && t()));
   }
 };
 
@@ -282,7 +294,7 @@ const ScrollReveal = {
 };
 
 const SearchHandler = {
-  genres: ['Терапевт', 'Кардиолог', 'Хирург', 'Невролог', 'Офтальмолог', 'Стоматолог', 'УЗИ', 'МРТ', 'Анализы', 'Педиатр'],
+  genres: ['Терапевт', 'Кардиолог', 'Хирург', 'Невролог', 'Стоматолог', 'УЗИ', 'МРТ', 'Анализы'],
   init() {
     const input = document.querySelector('.search__input');
     const box = document.querySelector('.search__suggestions');
@@ -438,60 +450,6 @@ const TableSorter = {
   }
 };
 
-const FormValidator = {
-  rules: {
-    email: { pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, msg: 'Введите корректный e-mail' },
-    password: { min: 8, msg: 'Минимум 8 символов' },
-    last_name: { min: 2, msg: 'Минимум 2 символа' },
-    first_name: { min: 2, msg: 'Минимум 2 символа' },
-    phone: { pattern: /^\+7\(\d{3}\) \d{3}-\d{2}-\d{2}$/, msg: 'Введите корректный номер' },
-    game_title: { min: 3, msg: 'Минимум 3 символа' },
-    game_developer: { min: 2, msg: 'Минимум 2 символа' }
-  },
-  validate(input, rule) {
-    const v = input.value.trim();
-    const err = input.parentElement.querySelector('.form-group__error');
-    let valid = true;
-    if (rule.pattern && !rule.pattern.test(v)) valid = false;
-    if (rule.min && v.length < rule.min) valid = false;
-    if (input.hasAttribute('required') && !v) valid = false;
-    input.classList.toggle('form-group__input--error', !valid);
-    input.classList.toggle('form-group__input--success', valid && v);
-    if (err) {
-      err.textContent = rule.msg;
-      err.classList.toggle('form-group__error--visible', !valid && v);
-    }
-    return valid;
-  },
-  initForm(formId) {
-    const form = document.getElementById(formId);
-    if (!form) return;
-    form.addEventListener('submit', e => {
-      let valid = true;
-      form.querySelectorAll('.form-group__input[required]').forEach(input => {
-        if (this.rules[input.name]) valid = this.validate(input, this.rules[input.name]) && valid;
-      });
-      const p1 = form.querySelector('[name="password"]');
-      const p2 = form.querySelector('[name="repeat_password"]');
-      if (p1 && p2 && p1.value !== p2.value) {
-        p2.classList.add('form-group__input--error');
-        valid = false;
-      }
-      const agree = form.querySelector('[name="agree"]');
-      if (agree && !agree.checked) {
-        alert('Необходимо принять политику конфиденциальности');
-        valid = false;
-      }
-      if (!valid) e.preventDefault();
-    });
-    form.querySelectorAll('.form-group__input[required]').forEach(input => {
-      input.addEventListener('blur', () => {
-        if (this.rules[input.name]) this.validate(input, this.rules[input.name]);
-      });
-    });
-  }
-};
-
 const AdminAuth = {
   init() {
     this.form = document.getElementById('admin-auth-form');
@@ -561,8 +519,6 @@ document.addEventListener('DOMContentLoaded', () => {
   CatalogManager.init();
   PhoneMask.init();
   TableSorter.init();
-  FormValidator.initForm('login-form');
-  FormValidator.initForm('admin-form');
   AdminAuth.init();
   PasswordModal.init();
   document.querySelectorAll('.slider').forEach(el => new Slider(el));
